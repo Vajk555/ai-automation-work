@@ -1,0 +1,280 @@
+#sb-chat-bubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 52px;
+    height: 52px;
+    background: #E8837A;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    box-shadow: 0 4px 16px rgba(232,131,122,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #sb-chat-bubble:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(232,131,122,0.5); }
+  #sb-chat-bubble svg { width: 24px; height: 24px; fill: white; }
+  #sb-chat-window {
+    position: fixed;
+    bottom: 88px;
+    right: 24px;
+    width: 360px;
+    height: 560px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    display: none;
+    flex-direction: column;
+    z-index: 9998;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+  #sb-chat-window.open { display: flex; }
+  #sb-chat-header {
+    background: #E8837A;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 16px 16px 0 0;
+    flex-shrink: 0;
+  }
+  #sb-chat-header-left { display: flex; align-items: center; gap: 10px; }
+  #sb-chat-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  #sb-chat-avatar svg { width: 20px; height: 20px; fill: white; }
+  #sb-chat-title { color: white; font-size: 15px; font-weight: 600; }
+  #sb-chat-subtitle { color: rgba(255,255,255,0.8); font-size: 11px; }
+  #sb-chat-header-right { display: flex; gap: 8px; }
+  .sb-header-btn {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.8); width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; transition: background 0.15s;
+  }
+  .sb-header-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .sb-header-btn svg { width: 16px; height: 16px; fill: currentColor; }
+  #sb-messages {
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px; background: #fafafa;
+    -webkit-overflow-scrolling: touch;
+  }
+  #sb-messages::-webkit-scrollbar { width: 4px; }
+  #sb-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+  .sb-msg { display: flex; flex-direction: column; max-width: 82%; }
+  .sb-msg.bot { align-self: flex-start; }
+  .sb-msg.user { align-self: flex-end; }
+  .sb-bubble {
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    hyphens: auto;
+  }
+  .sb-bubble a {
+    color: inherit;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+  .sb-msg.bot .sb-bubble { background: white; color: #333; border: 1px solid #ececec; border-bottom-left-radius: 4px; }
+  .sb-msg.bot .sb-bubble a { color: #E8837A; }
+  .sb-msg.user .sb-bubble { background: #E8837A; color: white; border-bottom-right-radius: 4px; }
+  .sb-msg.user .sb-bubble a { color: white; }
+  .sb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sb-chip {
+    background: white; border: 1.5px solid #E8837A; color: #E8837A;
+    font-size: 12px; padding: 5px 12px; border-radius: 20px;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .sb-chip:hover { background: #E8837A; color: white; }
+  .sb-typing {
+    display: flex; gap: 4px; align-items: center;
+    padding: 10px 14px; background: white; border: 1px solid #ececec;
+    border-radius: 16px; border-bottom-left-radius: 4px; width: fit-content;
+  }
+  .sb-dot { width: 7px; height: 7px; background: #ccc; border-radius: 50%; animation: sb-bounce 1.2s infinite; }
+  .sb-dot:nth-child(2) { animation-delay: 0.2s; }
+  .sb-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes sb-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+  #sb-input-area { padding: 12px; border-top: 1px solid #ececec; display: flex; gap: 8px; align-items: center; background: white; flex-shrink: 0; }
+  #sb-input {
+    flex: 1; min-width: 0; border: 1px solid #e0e0e0; border-radius: 22px;
+    padding: 9px 14px; font-size: 16px; font-family: inherit;
+    outline: none; transition: border 0.15s; background: #fafafa;
+  }
+  #sb-input:focus { border-color: #E8837A; background: white; }
+  #sb-send {
+    width: 36px; height: 36px; background: #E8837A; border: none; border-radius: 50%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, transform 0.1s; flex-shrink: 0;
+  }
+  #sb-send:hover { background: #d4736a; }
+  #sb-send:active { transform: scale(0.93); }
+  #sb-send svg { width: 16px; height: 16px; fill: white; margin-left: 2px; }
+  #sb-footer { text-align: center; font-size: 10px; color: #bbb; padding: 6px; background: white; letter-spacing: 0.3px; flex-shrink: 0; }
+
+  /* MOBIL OPTIMALIZÁLÁS: 480px alatt teljes képernyő */
+  @media (max-width: 480px) {
+    #sb-chat-bubble {
+      bottom: 16px;
+      right: 16px;
+      width: 56px;
+      height: 56px;
+    }
+    #sb-chat-bubble svg { width: 26px; height: 26px; }
+    #sb-chat-window {
+      bottom: 0;
+      right: 0;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+    #sb-chat-header { border-radius: 0; padding: 12px 14px; }
+    #sb-chat-title { font-size: 16px; }
+    #sb-chat-subtitle { font-size: 12px; }
+    .sb-msg { max-width: 86%; }
+    .sb-bubble { font-size: 14px; }
+    #sb-input { font-size: 16px; } /* 16px+ kell, hogy iOS ne zoomoljon */
+    #sb-input-area { padding: 10px; gap: 6px; }
+    #sb-send { width: 40px; height: 40px; }
+    #sb-footer { font-size: 10px; padding: 5px; }
+    /* Ha nyitva van a chat ablak, a buborékot rejtsük el */
+    #sb-chat-window.open ~ #sb-chat-bubble,
+    body:has(#sb-chat-window.open) #sb-chat-bubble { display: none; }
+  }
+
+/* ── PROAKTÍV TRIGGER TOOLTIP ── */
+  #sb-tooltip {
+    position: fixed;
+    bottom: 88px;
+    right: 24px;
+    z-index: 10000;
+    animation: sb-tooltip-in 0.3s ease;
+    cursor: pointer;
+  }
+  @keyframes sb-tooltip-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  #sb-tooltip-inner {
+    background: white;
+    border-radius: 14px;
+    padding: 12px 16px 12px 14px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+    max-width: 220px;
+    position: relative;
+    border-left: 4px solid #E8837A;
+  }
+  #sb-tooltip-inner:hover { background: #fdf5f5; }
+  #sb-tooltip-text {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #2D2D2D;
+    padding-right: 18px;
+  }
+  #sb-tooltip-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #bbb;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+  #sb-tooltip-close:hover { color: #E8837A; }
+  #sb-tooltip-arrow {
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid white;
+    position: absolute;
+    bottom: -8px;
+    right: 18px;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.08));
+  }
+  @media (max-width: 480px) {
+    #sb-tooltip {
+      bottom: 84px;
+      right: 12px;
+      left: 12px;
+    }
+    #sb-tooltip-inner { max-width: 100%; }
+  }
+
+  /* ── CSAT ÉRTÉKELÉS ── */
+  .sb-csat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .sb-csat-q {
+    font-size: 11px;
+    color: #999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .sb-csat-btn {
+    background: white;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .sb-csat-btn:hover { border-color: #E8837A; transform: scale(1.15); }
+  .sb-csat-thanks {
+    font-size: 11px;
+    color: #E8837A;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-style: italic;
+  }
+
+  /* ── KÉP CSATOLÁS ── */
+  #sb-attach {
+    width: 32px; height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    flex-shrink: 0;
+    padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    transition: background 0.15s, color 0.15s;
+  }
+  #sb-attach svg { width: 22px; height: 22px; fill: currentColor; }
+  #sb-attach:hover { background: #FAD7D4; color: #E8837A; }
+
+  /* Kép üzenetbuborékként */
+  .sb-img {
+    max-width: 220px;
+    max-height: 220px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.15s;
+  }
+  .sb-img:hover { transform: scale(1.03); }
+  .sb-msg.user .sb-img { margin-left: auto; }
