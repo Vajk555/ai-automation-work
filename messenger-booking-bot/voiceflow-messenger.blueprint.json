@@ -1,0 +1,1548 @@
+{
+  "name": "Voiceflow to Facebook Messenger (Full)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "facebook-messenger:watchMessages",
+      "version": 2,
+      "parameters": {
+        "__IMTHOOK__": null
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": -408,
+          "y": -4
+        },
+        "restore": {
+          "parameters": {
+            "__IMTHOOK__": null
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTHOOK__",
+            "type": "hook:facebook-messenger3",
+            "label": "Webhook",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [
+          {
+            "name": "versionID",
+            "value": "production"
+          }
+        ],
+        "url": "https://general-runtime.voiceflow.com/state/user/{{1.sender.id}}/interact",
+        "data": "{\n    \"action\": {\n        \"type\": \"text\",\n        \"payload\": \"{{1.message.text}}\"\n    }\n}",
+        "gzip": true,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "Authorization",
+            "value": "YOUR_API_KEY"
+          }
+        ],
+        "timeout": "60",
+        "useMtls": false,
+        "authPass": "",
+        "authUser": "",
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "followAllRedirects": false,
+        "rejectUnauthorized": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 5,
+          "y": -1
+        },
+        "restore": {
+          "expect": {
+            "qs": {
+              "mode": "chose",
+              "items": [
+                null
+              ]
+            },
+            "method": {
+              "mode": "chose",
+              "label": "POST"
+            },
+            "headers": {
+              "mode": "chose",
+              "items": [
+                null,
+                null
+              ]
+            },
+            "bodyType": {
+              "label": "Raw"
+            },
+            "contentType": {
+              "label": "JSON (application/json)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "handleErrors",
+            "type": "boolean",
+            "label": "Evaluate all states as errors (except for 2xx and 3xx )",
+            "required": true
+          },
+          {
+            "name": "useNewZLibDeCompress",
+            "type": "hidden"
+          }
+        ],
+        "expect": [
+          {
+            "name": "url",
+            "type": "url",
+            "label": "URL",
+            "required": true
+          },
+          {
+            "name": "serializeUrl",
+            "type": "boolean",
+            "label": "Serialize URL",
+            "required": true
+          },
+          {
+            "name": "method",
+            "type": "select",
+            "label": "Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "get",
+                "head",
+                "post",
+                "put",
+                "patch",
+                "delete",
+                "options"
+              ]
+            }
+          },
+          {
+            "name": "headers",
+            "spec": [
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Name",
+                "required": true
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Headers"
+          },
+          {
+            "name": "qs",
+            "spec": [
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Name",
+                "required": true
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Query String"
+          },
+          {
+            "name": "bodyType",
+            "type": "select",
+            "label": "Body type",
+            "validate": {
+              "enum": [
+                "raw",
+                "x_www_form_urlencoded",
+                "multipart_form_data"
+              ]
+            }
+          },
+          {
+            "name": "parseResponse",
+            "type": "boolean",
+            "label": "Parse response",
+            "required": true
+          },
+          {
+            "name": "authUser",
+            "type": "text",
+            "label": "User name"
+          },
+          {
+            "name": "authPass",
+            "type": "password",
+            "label": "Password"
+          },
+          {
+            "name": "timeout",
+            "type": "uinteger",
+            "label": "Timeout",
+            "validate": {
+              "max": 300,
+              "min": 1
+            }
+          },
+          {
+            "name": "shareCookies",
+            "type": "boolean",
+            "label": "Share cookies with other HTTP modules",
+            "required": true
+          },
+          {
+            "name": "ca",
+            "type": "cert",
+            "label": "Self-signed certificate"
+          },
+          {
+            "name": "rejectUnauthorized",
+            "type": "boolean",
+            "label": "Reject connections that are using unverified (self-signed) certificates",
+            "required": true
+          },
+          {
+            "name": "followRedirect",
+            "type": "boolean",
+            "label": "Follow redirect",
+            "required": true
+          },
+          {
+            "name": "useQuerystring",
+            "type": "boolean",
+            "label": "Disable serialization of multiple same query string keys as arrays",
+            "required": true
+          },
+          {
+            "name": "gzip",
+            "type": "boolean",
+            "label": "Request compressed content",
+            "required": true
+          },
+          {
+            "name": "useMtls",
+            "type": "boolean",
+            "label": "Use Mutual TLS",
+            "required": true
+          },
+          {
+            "name": "contentType",
+            "type": "select",
+            "label": "Content type",
+            "validate": {
+              "enum": [
+                "text/plain",
+                "application/json",
+                "application/xml",
+                "text/xml",
+                "text/html",
+                "custom"
+              ]
+            }
+          },
+          {
+            "name": "data",
+            "type": "buffer",
+            "label": "Request content"
+          },
+          {
+            "name": "followAllRedirects",
+            "type": "boolean",
+            "label": "Follow all redirect",
+            "required": true
+          }
+        ],
+        "advanced": true
+      }
+    },
+    {
+      "id": 27,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "traces",
+        "scope": "roundtrip",
+        "value": "{{5.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 392,
+          "y": 8
+        },
+        "restore": {
+          "expect": {
+            "scope": {
+              "label": "One cycle"
+            }
+          }
+        },
+        "expect": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Variable name",
+            "required": true
+          },
+          {
+            "name": "scope",
+            "type": "select",
+            "label": "Variable lifetime",
+            "required": true,
+            "validate": {
+              "enum": [
+                "roundtrip",
+                "execution"
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "type": "any",
+            "label": "Variable value"
+          }
+        ],
+        "interface": [
+          {
+            "name": "traces",
+            "type": "any",
+            "label": "traces"
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 811,
+          "y": 8
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 25,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": false,
+                "useNewZLibDeCompress": true
+              },
+              "filter": {
+                "name": "If no answer was given, try it again",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{5.data}}",
+                      "b": "1",
+                      "o": "array:less"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [
+                  {
+                    "name": "versionID",
+                    "value": "production"
+                  }
+                ],
+                "url": "https://general-runtime.voiceflow.com/state/user/{{1.sender.id}}/interact",
+                "data": "{\n    \"action\": {\n        \"type\": \"text\",\n        \"payload\": \"{{1.message.text}}\"\n    }\n}",
+                "gzip": true,
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "name": "Authorization",
+                    "value": "YOUR_API_KEY"
+                  }
+                ],
+                "timeout": "60",
+                "useMtls": false,
+                "authPass": "",
+                "authUser": "",
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": false,
+                "rejectUnauthorized": true
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1111,
+                  "y": -442
+                },
+                "restore": {
+                  "expect": {
+                    "qs": {
+                      "mode": "chose",
+                      "items": [
+                        null
+                      ]
+                    },
+                    "method": {
+                      "mode": "chose",
+                      "label": "POST"
+                    },
+                    "headers": {
+                      "mode": "chose",
+                      "items": [
+                        null,
+                        null
+                      ]
+                    },
+                    "bodyType": {
+                      "label": "Raw"
+                    },
+                    "contentType": {
+                      "label": "JSON (application/json)"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "handleErrors",
+                    "type": "boolean",
+                    "label": "Evaluate all states as errors (except for 2xx and 3xx )",
+                    "required": true
+                  },
+                  {
+                    "name": "useNewZLibDeCompress",
+                    "type": "hidden"
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "url",
+                    "type": "url",
+                    "label": "URL",
+                    "required": true
+                  },
+                  {
+                    "name": "serializeUrl",
+                    "type": "boolean",
+                    "label": "Serialize URL",
+                    "required": true
+                  },
+                  {
+                    "name": "method",
+                    "type": "select",
+                    "label": "Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "get",
+                        "head",
+                        "post",
+                        "put",
+                        "patch",
+                        "delete",
+                        "options"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "headers",
+                    "spec": [
+                      {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name",
+                        "required": true
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Headers"
+                  },
+                  {
+                    "name": "qs",
+                    "spec": [
+                      {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name",
+                        "required": true
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Query String"
+                  },
+                  {
+                    "name": "bodyType",
+                    "type": "select",
+                    "label": "Body type",
+                    "validate": {
+                      "enum": [
+                        "raw",
+                        "x_www_form_urlencoded",
+                        "multipart_form_data"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "parseResponse",
+                    "type": "boolean",
+                    "label": "Parse response",
+                    "required": true
+                  },
+                  {
+                    "name": "authUser",
+                    "type": "text",
+                    "label": "User name"
+                  },
+                  {
+                    "name": "authPass",
+                    "type": "password",
+                    "label": "Password"
+                  },
+                  {
+                    "name": "timeout",
+                    "type": "uinteger",
+                    "label": "Timeout",
+                    "validate": {
+                      "max": 300,
+                      "min": 1
+                    }
+                  },
+                  {
+                    "name": "shareCookies",
+                    "type": "boolean",
+                    "label": "Share cookies with other HTTP modules",
+                    "required": true
+                  },
+                  {
+                    "name": "ca",
+                    "type": "cert",
+                    "label": "Self-signed certificate"
+                  },
+                  {
+                    "name": "rejectUnauthorized",
+                    "type": "boolean",
+                    "label": "Reject connections that are using unverified (self-signed) certificates",
+                    "required": true
+                  },
+                  {
+                    "name": "followRedirect",
+                    "type": "boolean",
+                    "label": "Follow redirect",
+                    "required": true
+                  },
+                  {
+                    "name": "useQuerystring",
+                    "type": "boolean",
+                    "label": "Disable serialization of multiple same query string keys as arrays",
+                    "required": true
+                  },
+                  {
+                    "name": "gzip",
+                    "type": "boolean",
+                    "label": "Request compressed content",
+                    "required": true
+                  },
+                  {
+                    "name": "useMtls",
+                    "type": "boolean",
+                    "label": "Use Mutual TLS",
+                    "required": true
+                  },
+                  {
+                    "name": "contentType",
+                    "type": "select",
+                    "label": "Content type",
+                    "validate": {
+                      "enum": [
+                        "text/plain",
+                        "application/json",
+                        "application/xml",
+                        "text/xml",
+                        "text/html",
+                        "custom"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "data",
+                    "type": "buffer",
+                    "label": "Request content"
+                  },
+                  {
+                    "name": "followAllRedirects",
+                    "type": "boolean",
+                    "label": "Follow all redirect",
+                    "required": true
+                  }
+                ],
+                "advanced": true
+              }
+            },
+            {
+              "id": 26,
+              "module": "util:SetVariable2",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "name": "traces",
+                "scope": "roundtrip",
+                "value": "{{25.data}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1479,
+                  "y": -370
+                },
+                "restore": {
+                  "expect": {
+                    "scope": {
+                      "label": "One cycle"
+                    }
+                  }
+                },
+                "expect": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "label": "Variable name",
+                    "required": true
+                  },
+                  {
+                    "name": "scope",
+                    "type": "select",
+                    "label": "Variable lifetime",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "roundtrip",
+                        "execution"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "value",
+                    "type": "any",
+                    "label": "Variable value"
+                  }
+                ],
+                "interface": [
+                  {
+                    "name": "traces",
+                    "type": "any",
+                    "label": "traces"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 28,
+              "module": "util:GetVariable2",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "name": "traces"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1338,
+                  "y": 15
+                },
+                "restore": {},
+                "expect": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "label": "Variable name",
+                    "required": true
+                  }
+                ],
+                "interface": [
+                  {
+                    "name": "traces",
+                    "type": "any",
+                    "label": "traces"
+                  }
+                ]
+              }
+            },
+            {
+              "id": 6,
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "filter": {
+                "name": "If answer was given",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{28.traces}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "array": "{{28.traces}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 2014,
+                  "y": 18
+                },
+                "restore": {
+                  "expect": {
+                    "array": {
+                      "mode": "edit"
+                    }
+                  }
+                },
+                "expect": [
+                  {
+                    "mode": "edit",
+                    "name": "array",
+                    "spec": [],
+                    "type": "array",
+                    "label": "Array"
+                  }
+                ]
+              }
+            },
+            {
+              "id": 9,
+              "module": "builtin:BasicRouter",
+              "version": 1,
+              "mapper": null,
+              "metadata": {
+                "designer": {
+                  "x": 2467,
+                  "y": 16
+                }
+              },
+              "routes": [
+                {
+                  "flow": [
+                    {
+                      "id": 8,
+                      "module": "facebook-messenger:sendMessage",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": null
+                      },
+                      "filter": {
+                        "name": "If is text",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{6.type}}",
+                              "o": "exist"
+                            },
+                            {
+                              "a": "{{6.type}}",
+                              "b": "text",
+                              "o": "text:equal"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "message": {
+                          "text": "{{6.payload.message}}",
+                          "attachment": {}
+                        },
+                        "recipient": {
+                          "id": "{{1.sender.id}}"
+                        },
+                        "messaging_type": "RESPONSE",
+                        "notification_type": "REGULAR"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2857,
+                          "y": -259
+                        },
+                        "restore": {
+                          "expect": {
+                            "message": {
+                              "nested": {
+                                "attachment": {
+                                  "nested": {
+                                    "type": {
+                                      "mode": "chose",
+                                      "label": "Empty"
+                                    }
+                                  }
+                                },
+                                "quick_replies": {
+                                  "mode": "chose"
+                                }
+                              }
+                            },
+                            "messaging_type": {
+                              "mode": "chose",
+                              "label": "Response"
+                            },
+                            "notification_type": {
+                              "mode": "chose",
+                              "label": "Sound / Vibration"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": null
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:facebook-messenger2",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "messaging_type",
+                            "type": "select",
+                            "label": "Messaging Type",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "RESPONSE",
+                                "UPDATE",
+                                "MESSAGE_TAG"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "recipient",
+                            "spec": [
+                              {
+                                "name": "id",
+                                "type": "text",
+                                "label": "Page Scoped User ID (PSID)"
+                              },
+                              {
+                                "name": "user_ref",
+                                "type": "text",
+                                "label": "User Reference"
+                              },
+                              {
+                                "name": "post_id",
+                                "type": "text",
+                                "label": "Post ID"
+                              },
+                              {
+                                "name": "comment_id",
+                                "type": "text",
+                                "label": "Comment ID"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Recipient"
+                          },
+                          {
+                            "name": "message",
+                            "spec": [
+                              {
+                                "name": "text",
+                                "type": "text",
+                                "label": "Text",
+                                "validate": {
+                                  "max": 2000
+                                }
+                              },
+                              {
+                                "name": "attachment",
+                                "spec": [
+                                  {
+                                    "name": "type",
+                                    "type": "select",
+                                    "label": "Attachment Type",
+                                    "validate": {
+                                      "enum": [
+                                        "image",
+                                        "audio",
+                                        "video",
+                                        "file",
+                                        "template"
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "type": "collection",
+                                "label": "Attachment"
+                              },
+                              {
+                                "name": "quick_replies",
+                                "spec": [
+                                  {
+                                    "name": "content_type",
+                                    "type": "select",
+                                    "label": "Content Type",
+                                    "options": [
+                                      {
+                                        "label": "Text",
+                                        "value": "text",
+                                        "nested": [
+                                          {
+                                            "help": "The text to display on the quick reply button.",
+                                            "name": "title",
+                                            "type": "text",
+                                            "label": "Title",
+                                            "required": true,
+                                            "validate": {
+                                              "max": 20
+                                            }
+                                          },
+                                          {
+                                            "help": "Custom data that will be sent back to you via the `messaging_postbacks` webhook event.",
+                                            "name": "payload",
+                                            "type": "text",
+                                            "label": "Payload",
+                                            "validate": {
+                                              "max": 1000
+                                            }
+                                          },
+                                          {
+                                            "help": "Required if `Title` is an `emptystring`. URL of image to display on the quick reply button for text quick replies. Image should be a minimum of 24px x 24px. Larger images will be automatically cropped and resized.",
+                                            "name": "image_url",
+                                            "type": "url",
+                                            "label": "Image URL"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "label": "User Phone Number",
+                                        "value": "user_phone_number"
+                                      },
+                                      {
+                                        "label": "User Email",
+                                        "value": "user_email"
+                                      }
+                                    ],
+                                    "required": true
+                                  }
+                                ],
+                                "type": "array",
+                                "label": "Quick Replies"
+                              },
+                              {
+                                "name": "metadata",
+                                "type": "text",
+                                "label": "Metadata",
+                                "validate": {
+                                  "max": 1000
+                                }
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Message"
+                          },
+                          {
+                            "name": "notification_type",
+                            "type": "select",
+                            "label": "Notification Type",
+                            "validate": {
+                              "enum": [
+                                "REGULAR",
+                                "SILENT_PUSH",
+                                "NO_PUSH"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flow": [
+                    {
+                      "id": 14,
+                      "module": "util:SetVariable2",
+                      "version": 1,
+                      "parameters": {},
+                      "mapper": {
+                        "name": "buttons",
+                        "scope": "roundtrip",
+                        "value": "{{emptyarray}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2827,
+                          "y": 169
+                        },
+                        "restore": {
+                          "expect": {
+                            "scope": {
+                              "label": "One cycle"
+                            }
+                          }
+                        },
+                        "expect": [
+                          {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Variable name",
+                            "required": true
+                          },
+                          {
+                            "name": "scope",
+                            "type": "select",
+                            "label": "Variable lifetime",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "roundtrip",
+                                "execution"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "value",
+                            "type": "any",
+                            "label": "Variable value"
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "name": "buttons",
+                            "type": "any",
+                            "label": "buttons"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 13,
+                      "module": "builtin:BasicRouter",
+                      "version": 1,
+                      "filter": {
+                        "name": "If is choice",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{6.type}}",
+                              "o": "exist"
+                            },
+                            {
+                              "a": "{{6.type}}",
+                              "b": "choice",
+                              "o": "text:equal"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": null,
+                      "metadata": {
+                        "designer": {
+                          "x": 3443,
+                          "y": 259
+                        }
+                      },
+                      "routes": [
+                        {
+                          "flow": [
+                            {
+                              "id": 12,
+                              "module": "builtin:BasicFeeder",
+                              "version": 1,
+                              "parameters": {},
+                              "mapper": {
+                                "array": "{{6.payload.buttons}}"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 3869,
+                                  "y": 55
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "array": {
+                                      "mode": "edit"
+                                    }
+                                  }
+                                },
+                                "expect": [
+                                  {
+                                    "mode": "edit",
+                                    "name": "array",
+                                    "spec": [],
+                                    "type": "array",
+                                    "label": "Array"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": 22,
+                              "module": "util:GetVariable2",
+                              "version": 1,
+                              "parameters": {},
+                              "mapper": {
+                                "name": "buttons"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 4248,
+                                  "y": 55
+                                },
+                                "restore": {},
+                                "expect": [
+                                  {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Variable name",
+                                    "required": true
+                                  }
+                                ],
+                                "interface": [
+                                  {
+                                    "name": "buttons",
+                                    "type": "any",
+                                    "label": "buttons"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": 16,
+                              "module": "json:ParseJSON",
+                              "version": 1,
+                              "parameters": {
+                                "type": ""
+                              },
+                              "mapper": {
+                                "json": "{\"data\":[{\"content_type\":\"text\", \"title\":\"{{12.name}}\", \"payload\":\"{{12.name}}\"}]}"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 4661,
+                                  "y": 55
+                                },
+                                "restore": {
+                                  "parameters": {
+                                    "type": {
+                                      "label": "Choose a data structure"
+                                    }
+                                  }
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "type",
+                                    "type": "udt",
+                                    "label": "Data structure"
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "json",
+                                    "type": "text",
+                                    "label": "JSON string",
+                                    "required": true
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": 15,
+                              "module": "util:SetVariable2",
+                              "version": 1,
+                              "parameters": {},
+                              "mapper": {
+                                "name": "buttons",
+                                "scope": "roundtrip",
+                                "value": "{{merge(22.buttons; 16.data)}}"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 5053,
+                                  "y": 60
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "scope": {
+                                      "label": "One cycle"
+                                    }
+                                  }
+                                },
+                                "expect": [
+                                  {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Variable name",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "scope",
+                                    "type": "select",
+                                    "label": "Variable lifetime",
+                                    "required": true,
+                                    "validate": {
+                                      "enum": [
+                                        "roundtrip",
+                                        "execution"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "value",
+                                    "type": "any",
+                                    "label": "Variable value"
+                                  }
+                                ],
+                                "interface": [
+                                  {
+                                    "name": "buttons",
+                                    "type": "any",
+                                    "label": "buttons"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "flow": [
+                            {
+                              "id": 23,
+                              "module": "util:GetVariable2",
+                              "version": 1,
+                              "parameters": {},
+                              "mapper": {
+                                "name": "buttons"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 3888,
+                                  "y": 491
+                                },
+                                "restore": {},
+                                "expect": [
+                                  {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Variable name",
+                                    "required": true
+                                  }
+                                ],
+                                "interface": [
+                                  {
+                                    "name": "buttons",
+                                    "type": "any",
+                                    "label": "buttons"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": 10,
+                              "module": "facebook-messenger:sendMessage",
+                              "version": 2,
+                              "parameters": {
+                                "__IMTCONN__": null
+                              },
+                              "mapper": {
+                                "message": {
+                                  "text": "{{27.traces[2].payload.message}}",
+                                  "attachment": {},
+                                  "quick_replies": "{{23.buttons}}"
+                                },
+                                "recipient": {
+                                  "id": "{{1.sender.id}}"
+                                },
+                                "messaging_type": "RESPONSE",
+                                "notification_type": "REGULAR"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 4266,
+                                  "y": 511
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "message": {
+                                      "nested": {
+                                        "attachment": {
+                                          "nested": {
+                                            "type": {
+                                              "mode": "chose",
+                                              "label": "Empty"
+                                            }
+                                          }
+                                        },
+                                        "quick_replies": {
+                                          "mode": "edit"
+                                        }
+                                      }
+                                    },
+                                    "messaging_type": {
+                                      "mode": "chose",
+                                      "label": "Response"
+                                    },
+                                    "notification_type": {
+                                      "mode": "chose",
+                                      "label": "Sound / Vibration"
+                                    }
+                                  },
+                                  "parameters": {
+                                    "__IMTCONN__": null
+                                  }
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:facebook-messenger2",
+                                    "label": "Connection",
+                                    "required": true
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "messaging_type",
+                                    "type": "select",
+                                    "label": "Messaging Type",
+                                    "required": true,
+                                    "validate": {
+                                      "enum": [
+                                        "RESPONSE",
+                                        "UPDATE",
+                                        "MESSAGE_TAG"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "recipient",
+                                    "spec": [
+                                      {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "Page Scoped User ID (PSID)"
+                                      },
+                                      {
+                                        "name": "user_ref",
+                                        "type": "text",
+                                        "label": "User Reference"
+                                      },
+                                      {
+                                        "name": "post_id",
+                                        "type": "text",
+                                        "label": "Post ID"
+                                      },
+                                      {
+                                        "name": "comment_id",
+                                        "type": "text",
+                                        "label": "Comment ID"
+                                      }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Recipient"
+                                  },
+                                  {
+                                    "name": "message",
+                                    "spec": [
+                                      {
+                                        "name": "text",
+                                        "type": "text",
+                                        "label": "Text",
+                                        "validate": {
+                                          "max": 2000
+                                        }
+                                      },
+                                      {
+                                        "name": "attachment",
+                                        "spec": [
+                                          {
+                                            "name": "type",
+                                            "type": "select",
+                                            "label": "Attachment Type",
+                                            "validate": {
+                                              "enum": [
+                                                "image",
+                                                "audio",
+                                                "video",
+                                                "file",
+                                                "template"
+                                              ]
+                                            }
+                                          }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Attachment"
+                                      },
+                                      {
+                                        "name": "quick_replies",
+                                        "spec": [
+                                          {
+                                            "name": "content_type",
+                                            "type": "select",
+                                            "label": "Content Type",
+                                            "options": [
+                                              {
+                                                "label": "Text",
+                                                "value": "text",
+                                                "nested": [
+                                                  {
+                                                    "help": "The text to display on the quick reply button.",
+                                                    "name": "title",
+                                                    "type": "text",
+                                                    "label": "Title",
+                                                    "required": true,
+                                                    "validate": {
+                                                      "max": 20
+                                                    }
+                                                  },
+                                                  {
+                                                    "help": "Custom data that will be sent back to you via the `messaging_postbacks` webhook event.",
+                                                    "name": "payload",
+                                                    "type": "text",
+                                                    "label": "Payload",
+                                                    "validate": {
+                                                      "max": 1000
+                                                    }
+                                                  },
+                                                  {
+                                                    "help": "Required if `Title` is an `emptystring`. URL of image to display on the quick reply button for text quick replies. Image should be a minimum of 24px x 24px. Larger images will be automatically cropped and resized.",
+                                                    "name": "image_url",
+                                                    "type": "url",
+                                                    "label": "Image URL"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "label": "User Phone Number",
+                                                "value": "user_phone_number"
+                                              },
+                                              {
+                                                "label": "User Email",
+                                                "value": "user_email"
+                                              }
+                                            ],
+                                            "required": true
+                                          }
+                                        ],
+                                        "type": "array",
+                                        "label": "Quick Replies"
+                                      },
+                                      {
+                                        "name": "metadata",
+                                        "type": "text",
+                                        "label": "Metadata",
+                                        "validate": {
+                                          "max": 1000
+                                        }
+                                      }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Message"
+                                  },
+                                  {
+                                    "name": "notification_type",
+                                    "type": "select",
+                                    "label": "Notification Type",
+                                    "validate": {
+                                      "enum": [
+                                        "REGULAR",
+                                        "SILENT_PUSH",
+                                        "NO_PUSH"
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "notes": []
+  }
+}
