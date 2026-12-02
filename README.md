@@ -1,6 +1,6 @@
 # AI Automation Work — Gergely Vajk Szántó
 
-Private working repository: production automations I designed and built for a premium Shopify Plus fashion e-commerce company and for SMB clients of my agency, V-Enterprise. All credentials, customer data, store names and addresses have been removed or replaced with placeholders (`YOUR_API_KEY`, `example-store.com`, …).
+Portfolio repository: production automations I designed and built for a premium Shopify Plus fashion e-commerce company and for SMB clients of my agency, V-Enterprise. All credentials, customer data, store names and addresses have been removed or replaced with placeholders (`YOUR_API_KEY`, `example-store.com`, …).
 
 | Folder | What it is | Stack |
 |---|---|---|
@@ -11,5 +11,7 @@ Private working repository: production automations I designed and built for a pr
 
 ## Importing a blueprint
 Make.com → Create a new scenario → `…` → **Import Blueprint** → select the `.json`, then reconnect your own accounts and replace every `YOUR_…` placeholder.
+
+Case studies with results: https://v-enterprisebp.com/portfolio-v7k2q/
 
 © Gergely Vajk Szántó. All rights reserved. Not licensed for reuse.
